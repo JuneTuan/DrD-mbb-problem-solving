@@ -1,4 +1,4 @@
-# DrD MBB Problem Solving
+# DrD MBB Problem Solving 插件（skills）
 
 MBB（McKinsey / BCG / Bain）式问题解决与内容工程插件：从题目与材料分析、解决思路、Storyline、章节逻辑、逐页 Message，到证据化页面内容、独立逻辑审查、VF 审批，以及交接给 MBB Style 插件的可审计 Deck Handoff。
 
