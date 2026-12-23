@@ -13,6 +13,13 @@ MBB（McKinsey / BCG / Bain）式问题解决与内容工程插件：从题目�
 | `develop-mbb-pages` | 把 Storyline 展开为逐页 Message 和 VF Page Contract v2 |
 | `review-mbb-logic` | 独立审查逻辑与证据链（MECE、因果、支撑、So What），给出修正版 |
 
+## 文档
+
+- [产品说明](docs/MBB问题解决_产品说明_20261223.docx)：适用场景、四个技能、使用流程、交付内容与审查批准规则，面向使用者。
+- [技术架构与详细设计说明](docs/MBB问题解决_技术架构与详细设计说明_20261223.docx)：模块接口、数据字典、校验规则、异常处理与代码映射，面向开发与维护。
+
+两份文档均为 Word 格式，与 0.6.0 版本对应。
+
 ## 安装
 
 ### Qoder
