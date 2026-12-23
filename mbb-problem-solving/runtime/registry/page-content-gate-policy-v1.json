@@ -1,0 +1,21 @@
+{
+  "policy_id": "page-content-gate-v1",
+  "policy_version": "1.0",
+  "administrative_roles": ["cover", "section-divider"],
+  "minimum_text_length": {
+    "message": 8,
+    "page_question": 6,
+    "proof_burden": 8,
+    "so_what": 8,
+    "block_body": 12,
+    "block_implication": 8,
+    "claim_statement": 8,
+    "evidence_description": 8,
+    "exhibit_question": 8,
+    "exhibit_takeaway": 8
+  },
+  "placeholder_patterns": ["TODO", "TBD", "待补充", "待确认", "占位", "placeholder"],
+  "source_required_evidence_types": ["fact", "calculation"],
+  "quantitative_required_fields": ["metric_definition", "unit", "period", "scope", "comparison_basis", "calculation", "exhibit_id"],
+  "handoff_statuses": ["VF", "LOCKED"]
+}

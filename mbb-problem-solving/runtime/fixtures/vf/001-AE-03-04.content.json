@@ -1,0 +1,87 @@
+{
+  "contract_schema": "vf-page-contract-v2",
+  "page_id": "AE-03-04",
+  "content_version": "VF-2.0",
+  "status": "VF",
+  "eyebrow": "AGENTIC ENTERPRISE",
+  "chapter": "流程能力",
+  "page_role": "evidence",
+  "message_type": "conclusion",
+  "message": "Agentic进入流程后，企业需要同时重组信息、判断、协同、执行与治理边界",
+  "subtitle": "流程智能化不是增加一个工具，而是重新分配人、Agent与系统之间的流程能力",
+  "page_question": "企业流程需要具备哪些能力才能稳定承接Agent？",
+  "proof_burden": "证明流程能力短板并非单点技术问题，而是五类相互依赖的运营机制缺口。",
+  "so_what": "企业应从单点Agent试点转向可供给、可复核、可推进、可控制且可治理的流程运营机制。",
+  "analysis_trace": {
+    "readiness": "READY",
+    "analysis_ids": ["AN-EXAMPLE-01"],
+    "finding_ids": ["F-EXAMPLE-01"]
+  },
+  "content_blocks": [
+    {"block_id":"B1","heading":"信息供给","body":"把系统、文档、知识库与历史记录组织为可信、可控的上下文。","implication":"没有可控上下文，Agent无法形成稳定判断。","claim_ids":["C1"],"evidence_ids":["E1"],"role":"core","metric":"92%","metric_value":92,"unit":"%","source_id":"S1"},
+    {"block_id":"B2","heading":"判断边界","body":"区分Agent建议、人类确认和禁止委托的判断类型。","implication":"判断授权必须与风险和责任边界相匹配。","claim_ids":["C1"],"evidence_ids":["E1"],"role":"technology","metric":"76%","metric_value":76,"unit":"%","source_id":"S1"},
+    {"block_id":"B3","heading":"协同权限","body":"允许Agent在规则内触发任务、跟踪异常并记录协同过程。","implication":"缺少协同权限会使Agent停留在建议工具层面。","claim_ids":["C1"],"evidence_ids":["E1"],"role":"positive","metric":"68%","metric_value":68,"unit":"%","source_id":"S1"},
+    {"block_id":"B4","heading":"执行控制","body":"定义自动执行、审批后执行和仅生成草稿的动作边界。","implication":"执行控制决定效率提升能否在风险可控下实现。","claim_ids":["C1"],"evidence_ids":["E1"],"role":"opportunity","metric":"54%","metric_value":54,"unit":"%","source_id":"S1"},
+    {"block_id":"B5","heading":"治理贯穿","body":"确保Agent可授权、可信任、可审计并能被及时接管。","implication":"治理必须嵌入流程而不是在上线后补充。","claim_ids":["C1"],"evidence_ids":["E1"],"role":"risk","metric":"41%","metric_value":41,"unit":"%","source_id":"S1"}
+  ],
+  "claims": [
+    {
+      "claim_id": "C1",
+      "statement": "五类流程能力的当前成熟度存在显著差距，治理与执行控制是主要短板。",
+      "claim_type": "quantitative",
+      "materiality": "material",
+      "evidence_ids": ["E1"],
+      "exhibit_id": "EX1",
+      "metric_definition": "五类流程承接能力的示例成熟度评分",
+      "unit": "%",
+      "period": "示例时点",
+      "scope": "五类流程承接能力",
+      "comparison_basis": "当前成熟度与目标成熟度",
+      "calculation": "按能力维度列示当前值与目标值的差距",
+      "limitations": ["仅用于视觉系统回归，不代表真实企业调研结果"]
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "E1",
+      "evidence_type": "assumption",
+      "description": "用于验证页面内容门禁和视觉渲染的示例成熟度数据。",
+      "source_ids": ["S1"],
+      "limitations": ["不得作为真实市场或企业事实引用"]
+    }
+  ],
+  "exhibits": [
+    {
+      "exhibit_id": "EX1",
+      "analytical_question": "五类流程能力的当前成熟度与目标成熟度差距分别有多大？",
+      "intended_takeaway": "治理贯穿和执行控制差距最大，应优先补强而非只部署Agent。",
+      "proof_intent": "compare",
+      "relationship": "按能力比较当前成熟度与目标成熟度",
+      "claim_ids": ["C1"],
+      "required_data": ["能力名称", "当前成熟度", "目标成熟度", "差距"],
+      "required_annotations": ["标注治理贯穿与执行控制的差距"],
+      "source_ids": ["S1"],
+      "data_status": "illustrative",
+      "limitations": ["示例值不得解释为真实调查数据"]
+    }
+  ],
+  "evidence_gaps": [],
+  "data": {
+    "unit": "%",
+    "categories": ["信息供给","判断边界","协同权限","执行控制","治理贯穿"],
+    "series": [
+      {"name":"当前成熟度","values":[92,76,68,54,41],"role":"primary"},
+      {"name":"目标成熟度","values":[96,90,88,84,92],"role":"positive"}
+    ]
+  },
+  "sources": [{"id":"S1","citation":"测试数据，仅用于视觉系统回归，不代表真实调研结论。"}],
+  "visual_handoff": {"proof_intent":"compare","relationship":"compare","data_status":"illustrative","comparison_basis":"当前与目标成熟度","editability":"native","theme_preference":"neutral-editorial"},
+  "exact_copy_constraints": ["不得将示例数据改写为真实调研结论"],
+  "approval": {
+    "decision": "APPROVED",
+    "approved_by": "fixture-owner",
+    "approved_at": "2026-08-26T00:00:00Z",
+    "approved_content_version": "VF-2.0",
+    "approval_note": "仅批准为插件回归测试样例"
+  }
+}

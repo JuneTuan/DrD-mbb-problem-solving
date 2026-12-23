@@ -1,0 +1,30 @@
+{
+  "receipt_schema": "page-content-gate-receipt-v1",
+  "receipt_version": "1.0",
+  "gate_policy": "page-content-gate-v1",
+  "gate_policy_sha256": "686412163fe397d7f1d4629c9e3d94affff9a4bf8f9160e54b477b24403be0ff",
+  "page_id": "AE-03-04",
+  "content_version": "VF-2.0",
+  "content_sha256": "1105c11e09b0d69b187a505f48799137b3d491d9a00dc7a9e2c29181d94bd812",
+  "content_status": "VF",
+  "mode": "handoff",
+  "decision": "PASS",
+  "handoff_ready": true,
+  "evaluated_at": "2026-08-25T00:00:00Z",
+  "validator_plugin": "mbb-problem-solving",
+  "validator_plugin_version": "0.6.0+codex.20260826042334",
+  "checks": {
+    "schema": true,
+    "approval": true,
+    "message": true,
+    "analysis": true,
+    "supporting_blocks": true,
+    "evidence": true,
+    "quantitative_exhibits": true,
+    "visual_handoff": true,
+    "sources": true,
+    "unresolved_gaps": true
+  },
+  "issues": [],
+  "warnings": []
+}

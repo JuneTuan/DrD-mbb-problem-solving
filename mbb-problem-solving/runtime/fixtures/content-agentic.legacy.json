@@ -1,0 +1,29 @@
+{
+  "page_id": "AE-03-04",
+  "content_version": "VF-1.1",
+  "status": "VF",
+  "eyebrow": "AGENTIC ENTERPRISE",
+  "chapter": "流程能力",
+  "page_role": "evidence",
+  "message": "Agentic进入流程后，企业需要同时重组信息、判断、协同、执行与治理边界",
+  "subtitle": "流程智能化不是增加一个工具，而是重新分配人、Agent与系统之间的流程能力",
+  "so_what": "企业应从单点Agent试点转向可供给、可复核、可推进、可控制且可治理的流程运营机制。",
+  "evidence_requirements": ["每个能力必须有解释", "数据页必须使用明确数值"],
+  "content_blocks": [
+    {"heading":"信息供给","body":"把系统、文档、知识库与历史记录组织为可信、可控的上下文。","role":"core","metric":"92%","metric_value":92,"unit":"%","source_id":"S1"},
+    {"heading":"判断边界","body":"区分Agent建议、人类确认和禁止委托的判断类型。","role":"technology","metric":"76%","metric_value":76,"unit":"%","source_id":"S1"},
+    {"heading":"协同权限","body":"允许Agent在规则内触发任务、跟踪异常并记录协同过程。","role":"positive","metric":"68%","metric_value":68,"unit":"%","source_id":"S1"},
+    {"heading":"执行控制","body":"定义自动执行、审批后执行和仅生成草稿的动作边界。","role":"opportunity","metric":"54%","metric_value":54,"unit":"%","source_id":"S1"},
+    {"heading":"治理贯穿","body":"确保Agent可授权、可信任、可审计并能被及时接管。","role":"risk","metric":"41%","metric_value":41,"unit":"%","source_id":"S1"}
+  ],
+  "data": {
+    "unit": "%",
+    "categories": ["信息供给","判断边界","协同权限","执行控制","治理贯穿"],
+    "series": [
+      {"name":"当前成熟度","values":[92,76,68,54,41],"role":"primary"},
+      {"name":"目标成熟度","values":[96,90,88,84,92],"role":"positive"}
+    ]
+  },
+  "sources": [{"id":"S1","citation":"测试数据，仅用于视觉系统回归，不代表真实调研结论。"}],
+  "visual_handoff": {"proof_intent":"compare","relationship":"compare","data_status":"illustrative","comparison_basis":"当前与目标成熟度","editability":"native","theme_preference":"neutral-editorial"}
+}

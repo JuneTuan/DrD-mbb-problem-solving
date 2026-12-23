@@ -1,0 +1,4 @@
+interface:
+  display_name: "MBB 逐页内容工程"
+  short_description: "把Storyline深化为逐页VF内容与Deck语义"
+  default_prompt: "使用 $develop-mbb-pages 将Storyline展开为逐页Message，形成每个子标题有解释、每个关键结论有证据、每个定量结论有分析图表映射的VF Page Contract v2，并运行Page Content Gate。"

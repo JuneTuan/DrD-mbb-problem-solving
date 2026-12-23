@@ -1,0 +1,4 @@
+interface:
+  display_name: "MBB 项目总控"
+  short_description: "管理从题目材料到VF及可审计MBB Style交接的完整流程"
+  default_prompt: "使用 $manage-mbb-engagement 分析题目和材料，形成解决思路、Storyline、章节逻辑与逐页VF Page Contract v2；通过Page Content Gate并获得明确批准后，生成带内容与门禁回执哈希的MBB Deck Handoff v1.2交接MBB Style。"

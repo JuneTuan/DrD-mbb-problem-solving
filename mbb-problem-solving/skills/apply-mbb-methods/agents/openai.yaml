@@ -1,0 +1,4 @@
+interface:
+  display_name: "MBB 方法应用引擎"
+  short_description: "按目标选择并应用MBB方法，形成证据化分析与逐页内容输入"
+  default_prompt: "使用 $apply-mbb-methods 根据业务目标选择并实际应用合适的 MBB 方法，给出证据化分析、结论和逐页内容输入。"

@@ -1,0 +1,10 @@
+{
+  "name": "mbb-problem-solving",
+  "version": "0.6.0+codex.20260826050917",
+  "displayName": "MBB Problem Solving",
+  "description": "Analyze complex management questions, apply fit-for-purpose MBB methods, build and review storylines, enforce Page Content Gate v1 on evidence-backed VF Page Contract v2 artifacts, and freeze approved decks in fingerprint-verified MBB Deck Handoff Contract v1.2 for direct MBB Style consumption.",
+  "author": {
+    "name": "Dr.D"
+  },
+  "skills": "./skills/"
+}

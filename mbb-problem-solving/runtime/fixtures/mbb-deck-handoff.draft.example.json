@@ -1,0 +1,54 @@
+{
+  "handoff_id": "HO-MBB-STYLE-EXAMPLE-001",
+  "project_id": "MBB-STYLE-CONTRACT-EXAMPLE",
+  "deck_id": "mbb-style-contract-example",
+  "content_version": "VF-2.0",
+  "handoff_scope": "full-deck",
+  "created_at": "2026-08-25T00:00:00Z",
+  "composition": {
+    "composition_version": "1.0",
+    "mode": "enforce",
+    "audience": "企业管理者",
+    "communication_job": "让管理者理解一个已完成内容门禁的示例分析页如何进入受控的Deck生产流程。",
+    "decision_question": "这一页是否已经具备可生产条件？",
+    "narrative_arc": "question-analysis-answer",
+    "sections": [
+      {
+        "section_id": "S1",
+        "title": "示例分析",
+        "purpose": "验证跨插件交接、单页生产和编排合同。",
+        "page_ids": ["AE-03-04"],
+        "expected_roles": ["evidence"]
+      }
+    ],
+    "pages": [
+      {
+        "page_id": "AE-03-04",
+        "section_id": "S1",
+        "role": "evidence",
+        "transition": "open",
+        "narrative_job": "用成熟度差距证明流程能力需要系统性重构。"
+      }
+    ],
+    "rules": {
+      "require_cover": false,
+      "require_close": false,
+      "require_unique_page_messages": true,
+      "max_consecutive_same_family": 2,
+      "max_consecutive_same_layout": 2,
+      "max_consecutive_high_density": 2,
+      "duplicate_message_similarity": 0.88,
+      "warning_policy": "report"
+    }
+  },
+  "pages": [
+    {
+      "content_contract": "content-agentic.json",
+      "chapter_id": "FLOW",
+      "analysis_ids": ["AN-EXAMPLE-01"],
+      "finding_ids": ["F-EXAMPLE-01"],
+      "dependencies": []
+    }
+  ],
+  "excluded_pages": []
+}

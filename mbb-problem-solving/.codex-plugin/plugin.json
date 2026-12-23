@@ -1,0 +1,43 @@
+{
+  "name": "mbb-problem-solving",
+  "version": "0.6.0+codex.20260826050917",
+  "description": "Analyze complex management questions, apply fit-for-purpose MBB methods, build and review storylines, enforce Page Content Gate v1 on evidence-backed VF Page Contract v2 artifacts, and freeze approved decks in fingerprint-verified MBB Deck Handoff Contract v1.2 for direct MBB Style consumption.",
+  "author": {
+    "name": "Dr.D"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "MBB Problem Solving",
+    "shortDescription": "从题目材料、解决思路和Storyline到逐页VF内容契约",
+    "longDescription": "Manage the consulting reasoning and content workflow from problem and material analysis through solution logic, storyline, chapter logic, page-message calibration, detailed page development, independent logic review, and explicit VF approval. Visual design and file production are handed to the separate MBB Style plugin through a stable page contract.",
+    "developerName": "Dr.D",
+    "category": "Productivity",
+    "capabilities": [
+      "Problem and material analysis",
+      "Objective-based MBB method application",
+      "Solution logic",
+      "Storyline and chapter logic",
+      "Page-message development",
+      "Evidence-backed page content",
+      "Logic review",
+      "VF Page Contract v2",
+      "Executable Page Content Gate v1",
+      "Block-to-claim-to-evidence traceability",
+      "Quantitative claim-to-exhibit enforcement",
+      "Proof-intent and data-status handoff",
+      "Deck sections, page roles, transitions, and narrative jobs",
+      "SHA-256 frozen VF content",
+      "Page Content Gate receipt and content hash",
+      "MBB Deck Handoff Contract v1.2",
+      "Cross-plugin shared-contract fingerprints",
+      "Validated MBB Style visual production handoff"
+    ],
+    "brandColor": "#0B6B57",
+    "defaultPrompt": [
+      "分析题目与材料，形成解决思路，选择并应用合适的MBB方法，再构建Storyline和章节逻辑。",
+      "把已确认的Storyline展开为逐页Message，校正结论，并深化为有解释、有证据和图表需求的完整页面内容。",
+      "审查这份Storyline、章节或逐页内容的逻辑与证据链，给出修正版并判断是否可以进入VF评审。",
+      "将已批准的VF页面先通过Page Content Gate，再按章节、页面角色、转场与Narrative Job组装为MBB Deck Handoff Contract v1.2，校验内容与回执哈希后交接MBB Style。"
+    ]
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "handoff_schema": "mbb-deck-handoff-v1",
+  "handoff_version": "1.2",
+  "contract_versions": {
+    "vf_page_contract": "2.0",
+    "deck_composition": "1.0",
+    "page_content_gate": "1.0"
+  },
+  "compatibility": {
+    "profile": "mbb-cross-plugin-handoff-v2",
+    "producer_plugin_version": "0.6.0+codex.20260826042334",
+    "contract_fingerprints": {
+      "vf_page_contract": "3886560f2c122a4f19c71500e9844fd98b073d7223d9145b10806c2e4b163029",
+      "deck_composition": "035620434b8371e98396de1d893deb0fd09ee023341503653cac57aa927c0b42",
+      "mbb_deck_handoff": "e8202b2c6cddbb168e4d44dcb4eb908cf8b83f3448e1686be605895b81f5e645",
+      "page_content_gate_receipt": "4d922226b3a514f8f7051280b58c5bf7267a4d207bc1329363616ee4dc26945b",
+      "page_content_gate_policy": "686412163fe397d7f1d4629c9e3d94affff9a4bf8f9160e54b477b24403be0ff"
+    }
+  },
+  "handoff_id": "HO-MBB-STYLE-EXAMPLE-001",
+  "source_plugin": "mbb-problem-solving",
+  "target_plugin": "mbb-style",
+  "project_id": "MBB-STYLE-CONTRACT-EXAMPLE",
+  "deck_id": "mbb-style-contract-example",
+  "content_version": "VF-2.0",
+  "handoff_scope": "full-deck",
+  "created_at": "2026-08-25T00:00:00Z",
+  "composition": {
+    "composition_version": "1.0",
+    "mode": "enforce",
+    "audience": "企业管理者",
+    "communication_job": "让管理者理解一个已完成内容门禁的示例分析页如何进入受控的Deck生产流程。",
+    "decision_question": "这一页是否已经具备可生产条件？",
+    "narrative_arc": "question-analysis-answer",
+    "sections": [
+      {
+        "section_id": "S1",
+        "title": "示例分析",
+        "purpose": "验证跨插件交接、单页生产和编排合同。",
+        "page_ids": [
+          "AE-03-04"
+        ],
+        "expected_roles": [
+          "evidence"
+        ]
+      }
+    ],
+    "pages": [
+      {
+        "page_id": "AE-03-04",
+        "section_id": "S1",
+        "role": "evidence",
+        "transition": "open",
+        "narrative_job": "用成熟度差距证明流程能力需要系统性重构。"
+      }
+    ],
+    "rules": {
+      "require_cover": false,
+      "require_close": false,
+      "require_unique_page_messages": true,
+      "max_consecutive_same_family": 2,
+      "max_consecutive_same_layout": 2,
+      "max_consecutive_high_density": 2,
+      "duplicate_message_similarity": 0.88,
+      "warning_policy": "report"
+    }
+  },
+  "pages": [
+    {
+      "page_id": "AE-03-04",
+      "sequence": 1,
+      "content_contract": "vf/001-AE-03-04.content.json",
+      "content_sha256": "1105c11e09b0d69b187a505f48799137b3d491d9a00dc7a9e2c29181d94bd812",
+      "content_gate_receipt": "gate/001-AE-03-04.gate-receipt.json",
+      "content_gate_receipt_sha256": "62f3910af7a7116b58ebb3db90afc82893da7f4fdcaab462a6bd972bef1db37f",
+      "content_version": "VF-2.0",
+      "status": "VF",
+      "chapter_id": "FLOW",
+      "section_id": "S1",
+      "role": "evidence",
+      "transition": "open",
+      "narrative_job": "用成熟度差距证明流程能力需要系统性重构。",
+      "analysis_ids": [
+        "AN-EXAMPLE-01"
+      ],
+      "finding_ids": [
+        "F-EXAMPLE-01"
+      ],
+      "dependencies": []
+    }
+  ],
+  "excluded_pages": []
+}

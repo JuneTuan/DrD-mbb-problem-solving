@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://drd.local/mbb-style/deck-composition-v1.schema.json",
+  "title": "Deck Composition Contract v1",
+  "type": "object",
+  "required": ["composition_version", "mode", "audience", "communication_job", "narrative_arc", "sections", "pages", "rules"],
+  "properties": {
+    "composition_version": {"enum": ["1.0"]},
+    "mode": {"enum": ["audit", "enforce"]},
+    "audience": {"type": "string", "minLength": 1},
+    "communication_job": {"type": "string", "minLength": 1},
+    "decision_question": {"type": "string"},
+    "narrative_arc": {
+      "enum": [
+        "question-analysis-answer",
+        "context-stakes-evidence-action",
+        "problem-causes-recommendation",
+        "current-future-roadmap",
+        "technical-learning-progression",
+        "custom"
+      ]
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["section_id", "title", "purpose", "page_ids"],
+        "properties": {
+          "section_id": {"type": "string", "minLength": 1},
+          "title": {"type": "string", "minLength": 1},
+          "purpose": {"type": "string", "minLength": 1},
+          "page_ids": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+          "expected_roles": {
+            "type": "array",
+            "items": {
+              "enum": ["cover", "section-divider", "executive-answer", "context", "diagnosis", "evidence", "option", "recommendation", "operating-model", "roadmap", "implementation", "risk", "synthesis", "appendix"]
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "pages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["page_id", "section_id", "role", "transition", "narrative_job"],
+        "properties": {
+          "page_id": {"type": "string", "minLength": 1},
+          "section_id": {"type": "string", "minLength": 1},
+          "role": {
+            "enum": ["cover", "section-divider", "executive-answer", "context", "diagnosis", "evidence", "option", "recommendation", "operating-model", "roadmap", "implementation", "risk", "synthesis", "appendix"]
+          },
+          "transition": {"enum": ["open", "continue", "pivot", "synthesize", "close"]},
+          "narrative_job": {"type": "string", "minLength": 1},
+          "repetition_exception": {
+            "type": "object",
+            "required": ["applies_to", "reason"],
+            "properties": {
+              "applies_to": {
+                "type": "array",
+                "minItems": 1,
+                "items": {"enum": ["message", "exhibit_family", "layout", "density", "composition_variant"]}
+              },
+              "reason": {"type": "string", "minLength": 1}
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "rules": {
+      "type": "object",
+      "required": ["require_cover", "require_close", "require_unique_page_messages", "max_consecutive_same_family", "max_consecutive_same_layout", "max_consecutive_high_density", "duplicate_message_similarity", "warning_policy"],
+      "properties": {
+        "require_cover": {"type": "boolean"},
+        "require_close": {"type": "boolean"},
+        "require_unique_page_messages": {"type": "boolean"},
+        "max_consecutive_same_family": {"type": "integer", "minimum": 1, "maximum": 6},
+        "max_consecutive_same_layout": {"type": "integer", "minimum": 1, "maximum": 6},
+        "max_consecutive_same_composition": {"type": "integer", "minimum": 1, "maximum": 6},
+        "max_consecutive_high_density": {"type": "integer", "minimum": 1, "maximum": 5},
+        "duplicate_message_similarity": {"type": "number", "minimum": 0.7, "maximum": 1},
+        "warning_policy": {"enum": ["report", "block"]}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

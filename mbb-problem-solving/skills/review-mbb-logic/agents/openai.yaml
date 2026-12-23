@@ -1,0 +1,4 @@
+interface:
+  display_name: "MBB 逻辑审查"
+  short_description: "检查并修正咨询逻辑、逐页内容完整性与证据图表链"
+  default_prompt: "使用 $review-mbb-logic 检查这段诊断、方案或逐页内容，补足解释、证据和数据图表分析后给出修正版。"

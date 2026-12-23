@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://drd.local/mbb-style/vf-page-contract-v1.1.schema.json",
+  "title": "VF Page Contract v1.1",
+  "type": "object",
+  "required": ["page_id", "content_version", "status", "message", "content_blocks"],
+  "properties": {
+    "page_id": {"type": "string", "minLength": 1},
+    "content_version": {"type": "string", "minLength": 1},
+    "status": {"enum": ["REVIEW", "VF", "LOCKED"]},
+    "chapter": {"type": "string"},
+    "page_role": {"type": "string"},
+    "message": {"type": "string", "minLength": 1},
+    "subtitle": {"type": "string"},
+    "so_what": {"type": "string"},
+    "evidence_requirements": {"type": "array", "items": {"type": "string"}},
+    "content_blocks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["heading"],
+        "properties": {
+          "heading": {"type": "string", "minLength": 1},
+          "body": {"type": "string"},
+          "role": {"type": "string"},
+          "metric": {"type": ["string", "number"]},
+          "metric_value": {"type": "number"},
+          "unit": {"type": "string"},
+          "source_id": {"type": "string"}
+        },
+        "additionalProperties": true
+      }
+    },
+    "data": {"type": "object"},
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "citation"],
+        "properties": {
+          "id": {"type": "string"},
+          "citation": {"type": "string"},
+          "url": {"type": "string"},
+          "note": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "visual_handoff": {
+      "type": "object",
+      "properties": {
+        "proof_intent": {"enum": ["rank", "compare", "trend", "composition", "bridge", "correlation", "profile", "matrix", "decomposition", "before-after", "sequence", "capability-map", "architecture", "answer", "scorecard"]},
+        "relationship": {"type": "string"},
+        "required_exhibit_family": {"type": "string"},
+        "data_status": {"enum": ["none", "illustrative", "provided", "verified"]},
+        "comparison_basis": {"type": "string"},
+        "editability": {"enum": ["native", "editable-shapes", "raster-ok"]},
+        "layout_constraints": {"type": "array", "items": {"type": "string"}},
+        "theme_preference": {"type": "string"}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": true
+}

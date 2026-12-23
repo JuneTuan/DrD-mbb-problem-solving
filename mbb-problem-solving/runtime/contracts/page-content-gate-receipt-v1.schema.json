@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://drd.local/mbb/page-content-gate-receipt-v1.schema.json",
+  "title": "Page Content Gate Receipt v1",
+  "type": "object",
+  "required": ["receipt_schema", "receipt_version", "gate_policy", "gate_policy_sha256", "page_id", "content_version", "content_sha256", "content_status", "mode", "decision", "handoff_ready", "evaluated_at", "validator_plugin", "validator_plugin_version", "checks", "issues", "warnings"],
+  "properties": {
+    "receipt_schema": {"enum": ["page-content-gate-receipt-v1"]},
+    "receipt_version": {"enum": ["1.0"]},
+    "gate_policy": {"enum": ["page-content-gate-v1"]},
+    "gate_policy_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "page_id": {"type": "string", "minLength": 1},
+    "content_version": {"type": "string", "minLength": 1},
+    "content_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "content_status": {"enum": ["WIP", "REVIEW", "VF", "LOCKED", "UNKNOWN"]},
+    "mode": {"enum": ["review", "handoff"]},
+    "decision": {"enum": ["PASS", "FAIL"]},
+    "handoff_ready": {"type": "boolean"},
+    "evaluated_at": {"type": "string", "minLength": 1},
+    "validator_plugin": {"type": "string", "minLength": 1},
+    "validator_plugin_version": {"type": "string", "minLength": 1},
+    "checks": {
+      "type": "object",
+      "required": ["schema", "approval", "message", "analysis", "supporting_blocks", "evidence", "quantitative_exhibits", "visual_handoff", "sources", "unresolved_gaps"],
+      "properties": {
+        "schema": {"type": "boolean"},
+        "approval": {"type": "boolean"},
+        "message": {"type": "boolean"},
+        "analysis": {"type": "boolean"},
+        "supporting_blocks": {"type": "boolean"},
+        "evidence": {"type": "boolean"},
+        "quantitative_exhibits": {"type": "boolean"},
+        "visual_handoff": {"type": "boolean"},
+        "sources": {"type": "boolean"},
+        "unresolved_gaps": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["code", "path", "check", "severity", "message", "required_action"],
+        "properties": {
+          "code": {"type": "string", "minLength": 1},
+          "path": {"type": "string", "minLength": 1},
+          "check": {"type": "string", "minLength": 1},
+          "severity": {"enum": ["blocking"]},
+          "message": {"type": "string", "minLength": 1},
+          "required_action": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    },
+    "warnings": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": false
+}

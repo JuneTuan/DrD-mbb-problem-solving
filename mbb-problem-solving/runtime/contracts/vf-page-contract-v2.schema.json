@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://drd.local/mbb/vf-page-contract-v2.schema.json",
+  "title": "VF Page Contract v2",
+  "type": "object",
+  "required": ["contract_schema", "page_id", "content_version", "status", "page_role", "message_type", "message", "page_question", "proof_burden", "so_what", "analysis_trace", "content_blocks", "claims", "evidence", "exhibits", "evidence_gaps", "sources", "visual_handoff"],
+  "properties": {
+    "contract_schema": {"enum": ["vf-page-contract-v2"]},
+    "page_id": {"type": "string", "minLength": 1},
+    "content_version": {"type": "string", "minLength": 1},
+    "status": {"enum": ["WIP", "REVIEW", "VF", "LOCKED"]},
+    "chapter": {"type": "string"},
+    "page_role": {"enum": ["cover", "section-divider", "executive-answer", "context", "diagnosis", "evidence", "option", "recommendation", "operating-model", "roadmap", "implementation", "risk", "synthesis", "appendix"]},
+    "eyebrow": {"type": "string"},
+    "message_type": {"enum": ["conclusion", "administrative"]},
+    "message": {"type": "string", "minLength": 1},
+    "subtitle": {"type": "string"},
+    "page_question": {"type": "string"},
+    "proof_burden": {"type": "string"},
+    "so_what": {"type": "string"},
+    "analysis_trace": {
+      "type": "object",
+      "required": ["readiness", "analysis_ids", "finding_ids"],
+      "properties": {
+        "readiness": {"enum": ["not_required", "WIP", "READY"]},
+        "analysis_ids": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "finding_ids": {"type": "array", "items": {"type": "string", "minLength": 1}}
+      },
+      "additionalProperties": false
+    },
+    "content_blocks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["block_id", "heading", "body", "implication", "claim_ids", "evidence_ids"],
+        "properties": {
+          "block_id": {"type": "string", "minLength": 1},
+          "heading": {"type": "string", "minLength": 1},
+          "body": {"type": "string"},
+          "implication": {"type": "string"},
+          "claim_ids": {"type": "array", "items": {"type": "string", "minLength": 1}},
+          "evidence_ids": {"type": "array", "items": {"type": "string", "minLength": 1}},
+          "role": {"type": "string"},
+          "metric": {"type": ["string", "number"]},
+          "metric_value": {"type": "number"},
+          "unit": {"type": "string"},
+          "source_id": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["claim_id", "statement", "claim_type", "materiality", "evidence_ids"],
+        "properties": {
+          "claim_id": {"type": "string", "minLength": 1},
+          "statement": {"type": "string", "minLength": 1},
+          "claim_type": {"enum": ["qualitative", "quantitative", "recommendation", "implementation"]},
+          "materiality": {"enum": ["material", "supporting"]},
+          "evidence_ids": {"type": "array", "items": {"type": "string", "minLength": 1}},
+          "exhibit_id": {"type": "string", "minLength": 1},
+          "metric_definition": {"type": "string"},
+          "unit": {"type": "string"},
+          "period": {"type": "string"},
+          "scope": {"type": "string"},
+          "comparison_basis": {"type": "string"},
+          "calculation": {"type": "string"},
+          "limitations": {"type": "array", "items": {"type": "string"}}
+        },
+        "additionalProperties": false
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["evidence_id", "evidence_type", "description", "source_ids", "limitations"],
+        "properties": {
+          "evidence_id": {"type": "string", "minLength": 1},
+          "evidence_type": {"enum": ["fact", "calculation", "assumption", "inference", "hypothesis", "expert-judgment"]},
+          "description": {"type": "string", "minLength": 1},
+          "source_ids": {"type": "array", "items": {"type": "string", "minLength": 1}},
+          "limitations": {"type": "array", "items": {"type": "string"}}
+        },
+        "additionalProperties": false
+      }
+    },
+    "exhibits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["exhibit_id", "analytical_question", "intended_takeaway", "proof_intent", "relationship", "claim_ids", "required_data", "required_annotations", "source_ids", "data_status", "limitations"],
+        "properties": {
+          "exhibit_id": {"type": "string", "minLength": 1},
+          "analytical_question": {"type": "string", "minLength": 1},
+          "intended_takeaway": {"type": "string", "minLength": 1},
+          "proof_intent": {"enum": ["rank", "compare", "trend", "composition", "bridge", "correlation", "profile", "matrix", "decomposition", "before-after", "sequence", "capability-map", "architecture", "answer", "scorecard"]},
+          "relationship": {"type": "string", "minLength": 1},
+          "claim_ids": {"type": "array", "items": {"type": "string", "minLength": 1}},
+          "required_data": {"type": "array", "items": {"type": "string", "minLength": 1}},
+          "required_annotations": {"type": "array", "items": {"type": "string", "minLength": 1}},
+          "source_ids": {"type": "array", "items": {"type": "string", "minLength": 1}},
+          "data_status": {"enum": ["illustrative", "provided", "verified"]},
+          "limitations": {"type": "array", "items": {"type": "string"}}
+        },
+        "additionalProperties": false
+      }
+    },
+    "evidence_gaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["gap_id", "description", "blocking", "required_action"],
+        "properties": {
+          "gap_id": {"type": "string", "minLength": 1},
+          "description": {"type": "string", "minLength": 1},
+          "blocking": {"type": "boolean"},
+          "required_action": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    },
+    "data": {"type": "object"},
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "citation"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "citation": {"type": "string", "minLength": 1},
+          "url": {"type": "string"},
+          "note": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "visual_handoff": {
+      "type": "object",
+      "required": ["proof_intent", "relationship", "data_status", "comparison_basis", "editability"],
+      "properties": {
+        "proof_intent": {"enum": ["rank", "compare", "trend", "composition", "bridge", "correlation", "profile", "matrix", "decomposition", "before-after", "sequence", "capability-map", "architecture", "answer", "scorecard"]},
+        "relationship": {"type": "string", "minLength": 1},
+        "required_exhibit_family": {"type": "string"},
+        "data_status": {"enum": ["none", "illustrative", "provided", "verified"]},
+        "comparison_basis": {"type": "string", "minLength": 1},
+        "editability": {"enum": ["native", "editable-shapes", "raster-ok"]},
+        "layout_constraints": {"type": "array", "items": {"type": "string"}},
+        "theme_preference": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "exact_copy_constraints": {"type": "array", "items": {"type": "string"}},
+    "approval": {
+      "type": "object",
+      "required": ["decision", "approved_by", "approved_at", "approved_content_version"],
+      "properties": {
+        "decision": {"enum": ["APPROVED"]},
+        "approved_by": {"type": "string", "minLength": 1},
+        "approved_at": {"type": "string", "minLength": 1},
+        "approved_content_version": {"type": "string", "minLength": 1},
+        "approval_note": {"type": "string"}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
